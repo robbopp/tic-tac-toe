@@ -33,10 +33,7 @@ os.system('cls' if os.name == 'nt' else 'clear')
 print_board(spots)
 
 if win:
-    if check_turn(turn) == 'X':
-        print("Player X wins!")
-    else:
-        print("Player O wins!")
+    print(f"Player {check_turn(turn)} wins!")
 else:
     print("Tie.")
 

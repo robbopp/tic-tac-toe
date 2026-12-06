@@ -12,19 +12,14 @@ def check_turn(turn):
     else: 
         return 'X'
 
+winning_lines = (
+     (1, 2, 3), (4, 5, 6), (7, 8, 9),
+     (1, 4, 7), (2, 5, 8), (3, 6, 9),
+     (1, 5, 9), (3, 5, 7)
+)
+
 def check_for_win(spots):
-    if (spots[1] == spots[2] == spots[3] and spots[1] != ' ') \
-        or (spots[4] == spots[5] == spots[6] and spots[4] != ' ') \
-        or (spots[7] == spots[8] == spots[9] and spots[7] != ' '):
+    for a, b, c in winning_lines:
+        if spots[a] == spots[b] == spots[c] != ' ':
             return True
-
-    elif (spots[1] == spots[4] == spots[7] and spots[1] != ' ') \
-        or (spots[2] == spots[5] == spots[8] and spots[2] != ' ') \
-        or (spots[3] == spots[6] == spots[9] and spots[3] != ' '):
-            return True
-
-    elif (spots[1] == spots[5] == spots[9] and spots[1] != ' ') \
-        or (spots[3] == spots[5] == spots[7] and spots[3] != ' '):
-            return True
-    else: 
-        return False
+    return False
